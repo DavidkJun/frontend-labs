@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.venv/
+.playwright-mcp/
+_shared/
+reports/
+*.docx
+*.pdf

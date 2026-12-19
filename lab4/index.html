@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="HTML5, JavaScript, DOM, лабораторна робота, Куц Анна, ІМ-41, КПІ, Київ">
+  <meta name="description" content="Лабораторна робота №4: доступ до елементів сторінки через JavaScript, сторінка про авторку — Куц Анну Василівну, студентку групи ІМ-41 КПІ ім. Ігоря Сікорського">
+  <title>Куц А.В., ІМ-41, ЛР4, варіант 30</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <h1 id="first-element">Про мене</h1>
+
+  <h2>Куц Анна Василівна</h2>
+
+  <p>Народилася 3 грудня 2007 року в місті Ковель.</p>
+
+  <p>Освіта: Ліцей № 3 імені Лесі Українки, м. Ковель; з 2024 року навчаюся в КПІ ім. Ігоря Сікорського,
+    факультет інформатики та обчислювальної техніки, спеціальність 121 «Інженерія програмного забезпечення»,
+    група ІМ-41.</p>
+
+  <p>Мої хобі:</p>
+  <ul>
+    <li>Бокс</li>
+    <li>Настільний теніс</li>
+    <li>Йога</li>
+    <li>Подорожі</li>
+    <li>Психологія</li>
+  </ul>
+
+  <p>Улюблені книги:</p>
+  <ol>
+    <li>«Тіло веде лік», Бессел ван дер Колк</li>
+    <li>«Дофамінове покоління», Анна Лембке</li>
+    <li>«Sapiens», Ювал Ной Харарі</li>
+  </ol>
+
+  <p>Моє улюблене місто — Київ. Я люблю тут людей, відчуття свободи й різноманіття всюди.
+    А ще кава тут неймовірна.</p>
+
+  <figure>
+    <a id="city-link" href="https://kyivcity.gov.ua/" target="_blank" rel="noopener">
+      <img id="city-photo" src="img/kyiv.jpg" alt="Київ: Володимирський собор і дахи центру міста" width="640" height="480">
+    </a>
+    <figcaption>Київ, Володимирський собор. Фото авторки. Клік по фото відкриває офіційний портал Києва.</figcaption>
+  </figure>
+
+  <div class="photo-buttons">
+    <button type="button" id="add-photo">Додати</button>
+    <button type="button" id="zoom-in">Збільшити</button>
+    <button type="button" id="zoom-out">Зменшити</button>
+    <button type="button" id="remove-photo">Видалити</button>
+  </div>
+</body>
+</html>

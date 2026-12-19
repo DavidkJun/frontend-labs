@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Куц А.В., ІМ-41, ЛР2, варіант 30</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    table {
+      width: 640px;
+      border: 2px solid #555;
+      border-spacing: 2px;
+      font-family: "Times New Roman", serif;
+      font-size: 20px;
+    }
+    td {
+      height: 40px;
+      padding: 0 6px;
+      border: 1px solid #555;
+    }
+    /* Колір тексту підібрано в color.adobe.com (Color Contrast Analyzer) */
+    .row-1 td {
+      background-color: #308f8f;
+      color: #000000;
+    }
+    .row-2 td {
+      background-color: #f5f530;
+      color: #2b2b00;
+    }
+    /* При наведенні фон і колір тексту міняються місцями */
+    .row-1:hover td {
+      background-color: #000000;
+      color: #308f8f;
+    }
+    .row-2:hover td {
+      background-color: #2b2b00;
+      color: #f5f530;
+    }
+  </style>
+</head>
+<body>
+  <h1>ЛР2. Таблиці в HTML-5. Зображення засобами CSS-3</h1>
+
+  <h2>Завдання 1. Таблиця (варіант 10)</h2>
+  <table>
+    <tr class="row-1">
+      <td></td>
+      <td></td>
+      <td rowspan="2">Куц</td>
+      <td>Анна</td>
+      <td rowspan="2">Василівна</td>
+    </tr>
+    <tr class="row-2">
+      <td colspan="2">ІМ-41</td>
+      <td>ЛР-2 Варіант 30</td>
+    </tr>
+    <tr>
+      <td colspan="2"></td>
+      <td colspan="3"></td>
+    </tr>
+  </table>
+
+  <h2>Завдання 2. Шестерня (варіант 10)</h2>
+  <div class="gears">
+    <figure>
+      <div class="gear gear-position">
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="hole"></span>
+      </div>
+      <figcaption>1. За допомогою position</figcaption>
+    </figure>
+    <figure>
+      <div class="gear gear-transform">
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="notch"></span>
+        <span class="hole"></span>
+      </div>
+      <figcaption>2. За допомогою transform</figcaption>
+    </figure>
+  </div>
+</body>
+</html>

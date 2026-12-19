@@ -1,0 +1,87 @@
+body {
+  margin: 24px;
+  font-family: system-ui, sans-serif;
+  background: #ffffff;
+}
+
+.gears {
+  display: flex;
+  gap: 60px;
+}
+
+figure {
+  margin: 0;
+  text-align: center;
+}
+
+/* Шестерня: сірий круг, 8 білих півкруглих вирізів по краю і отвір у центрі */
+.gear {
+  width: 200px;
+  height: 200px;
+  margin: 30px;
+  border-radius: 50%;
+  background-color: #a4a4a4;
+}
+
+.notch,
+.hole {
+  display: block;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.notch {
+  width: 52px;
+  height: 52px;
+}
+
+.hole {
+  width: 76px;
+  height: 76px;
+}
+
+/* Спосіб 1: position. Центри вирізів лежать на колі радіуса 100px,
+   координати пораховані як 100 + 100·sin(кут) − 26 і 100 − 100·cos(кут) − 26 */
+.gear-position {
+  position: relative;
+}
+
+.gear-position .notch,
+.gear-position .hole {
+  position: absolute;
+}
+
+.gear-position .notch:nth-child(1) { left: 74px;     top: -26px; }
+.gear-position .notch:nth-child(2) { left: 144.7px;  top: 3.3px; }
+.gear-position .notch:nth-child(3) { left: 174px;    top: 74px; }
+.gear-position .notch:nth-child(4) { left: 144.7px;  top: 144.7px; }
+.gear-position .notch:nth-child(5) { left: 74px;     top: 174px; }
+.gear-position .notch:nth-child(6) { left: 3.3px;    top: 144.7px; }
+.gear-position .notch:nth-child(7) { left: -26px;    top: 74px; }
+.gear-position .notch:nth-child(8) { left: 3.3px;    top: 3.3px; }
+
+.gear-position .hole {
+  left: 62px;
+  top: 62px;
+}
+
+/* Спосіб 2: transform. Усі елементи стоять у центрі однієї клітинки grid,
+   кожен виріз повертається на свій кут і зсувається на 100px до краю */
+.gear-transform {
+  display: grid;
+  place-items: center;
+}
+
+.gear-transform .notch,
+.gear-transform .hole {
+  grid-area: 1 / 1;
+}
+
+.gear-transform .notch:nth-child(1) { transform: rotate(0deg)   translateY(-100px); }
+.gear-transform .notch:nth-child(2) { transform: rotate(45deg)  translateY(-100px); }
+.gear-transform .notch:nth-child(3) { transform: rotate(90deg)  translateY(-100px); }
+.gear-transform .notch:nth-child(4) { transform: rotate(135deg) translateY(-100px); }
+.gear-transform .notch:nth-child(5) { transform: rotate(180deg) translateY(-100px); }
+.gear-transform .notch:nth-child(6) { transform: rotate(225deg) translateY(-100px); }
+.gear-transform .notch:nth-child(7) { transform: rotate(270deg) translateY(-100px); }
+.gear-transform .notch:nth-child(8) { transform: rotate(315deg) translateY(-100px); }

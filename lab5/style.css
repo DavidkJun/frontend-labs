@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #f5f6f8;
+  line-height: 1.5;
+}
+
+header {
+  padding: 24px 16px;
+  text-align: center;
+  background: #2f3e5c;
+  color: #fff;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+header p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+section {
+  flex: 1 1 400px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+/* ---- Завдання 1 ---- */
+
+.field {
+  margin-bottom: 12px;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  border: 1px solid #b8bec9;
+  border-radius: 4px;
+}
+
+.hint {
+  display: none;
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: #c62828;
+}
+
+.field.invalid {
+  border-color: #e53935;
+  background: #fdecea;
+}
+
+.field.invalid input {
+  border-color: #e53935;
+}
+
+.field.invalid .hint {
+  display: block;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  color: #fff;
+  background: #2f3e5c;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #44577d;
+}
+
+/* ---- Завдання 2 ---- */
+
+.note {
+  margin-top: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.palette {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#grid {
+  border-collapse: collapse;
+  user-select: none;
+}
+
+#grid td {
+  width: 52px;
+  height: 52px;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid #333;
+  cursor: pointer;
+}
+
+#grid td.target {
+  outline: 3px solid #2f3e5c;
+  outline-offset: -4px;
+}

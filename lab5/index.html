@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ЛР5: події та регулярні вирази в JavaScript">
+  <title>Куц А.В., ІМ-41, ЛР5, варіант 30</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>ЛР5. Події. Регулярні вирази</h1>
+    <p>Куц Анна Василівна, ІМ-41, варіант 30</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Завдання 1. Форма з перевіркою</h2>
+      <form id="student-form">
+        <div class="field">
+          <label for="pib">ПІБ</label>
+          <input type="text" id="pib" name="pib" placeholder="Куц А.В." autocomplete="off">
+          <p class="hint">Прізвище та ініціали, напр. Куц А.В.</p>
+        </div>
+        <div class="field">
+          <label for="group">Група</label>
+          <input type="text" id="group" name="group" placeholder="ІМ-41" autocomplete="off">
+          <p class="hint">Дві великі літери, дефіс і дві цифри, напр. ІМ-41</p>
+        </div>
+        <div class="field">
+          <label for="faculty">Факультет</label>
+          <input type="text" id="faculty" name="faculty" placeholder="ФІОТ" autocomplete="off">
+          <p class="hint">Абревіатура з 2–6 великих літер, напр. ФІОТ</p>
+        </div>
+        <div class="field">
+          <label for="address">Адреса</label>
+          <input type="text" id="address" name="address" placeholder="м. 123456" autocomplete="off">
+          <p class="hint">«м.», пробіл і число з цифр, напр. м. 123456</p>
+        </div>
+        <div class="field">
+          <label for="telegram">Telegram</label>
+          <input type="text" id="telegram" name="telegram" placeholder="@anna_kuts" autocomplete="off">
+          <p class="hint">@, латинські літери, _ і знову літери, напр. @anna_kuts</p>
+        </div>
+        <button type="submit">Підтвердити</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Завдання 2. Таблиця 6×6</h2>
+      <p class="note">
+        Клітинка 30: наведення — випадковий колір, click — колір з палітри.
+        Dblclick на будь-якій клітинці фарбує клітинки її рядка, починаючи з неї, через одну.
+      </p>
+      <label class="palette">Колір з палітри: <input type="color" id="palette" value="#e53935"></label>
+      <table id="grid"></table>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+body {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 0 16px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #222;
+}
+
+figure {
+  margin: 16px 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Перемикач між завданнями */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #ccc;
+}
+
+.tabs button {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: #f3f3f3;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: #fff;
+  font-weight: bold;
+}
+
+/* Завдання 1: заголовки, що змінюють кольори */
+.clickable {
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Завдання 1: кнопки під фото */
+.photo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.photo-buttons button {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: #f3f3f3;
+  cursor: pointer;
+}
+
+.photo-buttons button:hover:not(:disabled) {
+  background: #e2e2e2;
+}
+
+.photo-buttons button:disabled {
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* Завдання 2: галерея товарів */
+.goods-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.goods-card {
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.goods-card img {
+  margin: 0 auto 8px;
+  width: 120px;
+  height: 120px;
+}
+
+.goods-card h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.goods-card p {
+  margin: 0;
+  color: #555;
+}
+
+.credits {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #555;
+}

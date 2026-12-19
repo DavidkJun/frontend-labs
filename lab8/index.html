@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Activello — блог про фотографію, міста й подорожі. ЛР8: верстка сайту за зразком.">
+  <title>Куц А.В., ІМ-41, ЛР8, варіант 30</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SVG-спрайт: іконки підключаються через <use href="#..."> -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-twitter" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  </svg>
+
+  <header class="site-header container">
+    <nav class="topbar" aria-label="Головне меню">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+      <ul class="menu" id="menu">
+        <li><a class="is-current" href="#">Головна</a></li>
+        <li class="has-sub">
+          <a href="#">Про блог <svg class="icon icon--sm"><use href="#i-chevron"/></svg></a>
+          <ul class="submenu">
+            <li><a href="#about">Авторка</a></li>
+            <li><a href="#follow">Контакти</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="#">Рубрики <svg class="icon icon--sm"><use href="#i-chevron"/></svg></a>
+          <ul class="submenu">
+            <li><a href="#">Подорожі</a></li>
+            <li><a href="#">Архітектура</a></li>
+            <li><a href="#">Портрети</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Магазин</a></li>
+      </ul>
+      <form class="top-search" role="search" action="#">
+        <input type="search" name="q" placeholder="Пошук" aria-label="Пошук по сайту">
+        <button type="submit" aria-label="Шукати"><svg class="icon"><use href="#i-search"/></svg></button>
+      </form>
+    </nav>
+
+    <div class="branding">
+      <a class="logo" href="#">Activello</a>
+      <p class="tagline">Блог про фотографію, міста й подорожі</p>
+    </div>
+  </header>
+
+  <section class="slider container" aria-label="Обрані записи">
+    <div class="slider__track">
+      <article class="slide is-active" style="background-image: url(img/hero.jpg)">
+        <div class="slide__body">
+          <a class="cat cat--light" href="#">Подорожі</a>
+          <h2 class="slide__title"><a href="#">Місто з висоти: ранок над хмарочосами</a></h2>
+          <a class="more more--light" href="#">Читати далі</a>
+        </div>
+      </article>
+      <article class="slide" style="background-image: url(img/post-towers.jpg)">
+        <div class="slide__body">
+          <a class="cat cat--light" href="#">Архітектура</a>
+          <h2 class="slide__title"><a href="#">Вежі, що дивляться вгору</a></h2>
+          <a class="more more--light" href="#">Читати далі</a>
+        </div>
+      </article>
+      <article class="slide" style="background-image: url(img/post-valley.jpg)">
+        <div class="slide__body">
+          <a class="cat cat--light" href="#">Подорожі</a>
+          <h2 class="slide__title"><a href="#">Долина між скелями</a></h2>
+          <a class="more more--light" href="#">Читати далі</a>
+        </div>
+      </article>
+    </div>
+    <div class="slider__dots">
+      <button type="button" class="is-active" aria-label="Слайд 1"></button>
+      <button type="button" aria-label="Слайд 2"></button>
+      <button type="button" aria-label="Слайд 3"></button>
+    </div>
+  </section>
+
+  <div class="layout container">
+    <main class="feed">
+      <article class="post post--large">
+        <header class="post__head">
+          <a class="cat" href="#">Портрети</a>
+          <h2 class="post__title"><a href="#">Світло, що знаходить обличчя</a></h2>
+          <p class="post__meta">Опубліковано <a href="#"><time datetime="2026-10-05">5 жовтня 2026</time></a> &nbsp;автор <a href="#">Анна</a></p>
+        </header>
+        <a class="post__img" href="#"><img src="img/post-portrait.jpg" alt="Дівчина в сонцезахисних окулярах у полі" width="1200" height="560"></a>
+        <p class="post__excerpt">Найкраще портретне світло буває за годину до заходу сонця: воно м'яке, тепле і не змушує мружитись. Розповідаю, як я ловлю цей момент без спалаху і рефлекторів.</p>
+        <p class="post__more"><a class="more" href="#">Читати далі</a></p>
+      </article>
+
+      <article class="post post--large">
+        <header class="post__head">
+          <a class="cat" href="#">Місто</a>
+          <h2 class="post__title"><a href="#">Скло і небо: прогулянка діловим кварталом</a></h2>
+          <p class="post__meta">Опубліковано <a href="#"><time datetime="2026-09-12">12 вересня 2026</time></a> &nbsp;автор <a href="#">Анна</a></p>
+        </header>
+        <a class="post__img" href="#"><img src="img/post-glass.jpg" alt="Скляний хмарочос знизу на тлі неба" width="1200" height="560"></a>
+        <p class="post__excerpt">Діловий квартал у неділю порожній, і саме тоді його найцікавіше знімати. Лінії фасадів, відблиски і жодної людини в кадрі.</p>
+        <p class="post__more"><a class="more" href="#">Читати далі</a></p>
+      </article>
+
+      <div class="post-grid">
+        <article class="post post--small">
+          <header class="post__head">
+            <a class="cat" href="#">Настрій</a>
+            <h3 class="post__title"><a href="#">Мопс, ковдра і неділя</a></h3>
+            <p class="post__meta">Опубліковано <a href="#"><time datetime="2026-08-30">30 серпня 2026</time></a> &nbsp;автор <a href="#">Анна</a></p>
+          </header>
+          <a class="post__img" href="#"><img src="img/post-pug.jpg" alt="Мопс, загорнутий у ковдру" width="800" height="530"></a>
+          <p class="post__excerpt">Не кожен запис має бути про подорожі. Іноді найкращий кадр тижня — це сонний пес у ліжку.</p>
+        </article>
+
+        <article class="post post--small">
+          <header class="post__head">
+            <a class="cat" href="#">Архітектура</a>
+            <h3 class="post__title"><a href="#">Вежі, що дивляться вгору</a></h3>
+            <p class="post__meta">Опубліковано <a href="#"><time datetime="2026-08-14">14 серпня 2026</time></a> &nbsp;автор <a href="#">Анна</a></p>
+          </header>
+          <a class="post__img" href="#"><img src="img/post-towers.jpg" alt="Чотири хмарочоси, зняті знизу" width="800" height="530"></a>
+          <p class="post__excerpt">Ляжте на асфальт посеред площі й подивіться вгору. Перспектива, яку не помічаєш, коли просто йдеш повз.</p>
+        </article>
+
+        <article class="post post--small">
+          <header class="post__head">
+            <a class="cat" href="#">Архітектура</a>
+            <h3 class="post__title"><a href="#">Геометрія фасадів</a></h3>
+            <p class="post__meta">Опубліковано <a href="#"><time datetime="2026-07-28">28 липня 2026</time></a> &nbsp;автор <a href="#">Анна</a></p>
+          </header>
+          <a class="post__img" href="#"><img src="img/post-building.jpg" alt="Ріг будівлі з ґратчастим фасадом" width="800" height="530"></a>
+          <p class="post__excerpt">Ріг будинку, сітка балконів і рівне світло. Добірка кадрів, де головний герой — повторюваний візерунок.</p>
+        </article>
+
+        <article class="post post--small">
+          <header class="post__head">
+            <a class="cat" href="#">Подорожі</a>
+            <h3 class="post__title"><a href="#">Долина між скелями</a></h3>
+            <p class="post__meta">Опубліковано <a href="#"><time datetime="2026-07-10">10 липня 2026</time></a> &nbsp;автор <a href="#">Анна</a></p>
+          </header>
+          <a class="post__img" href="#"><img src="img/post-valley.jpg" alt="Річка в долині серед скель і сосен" width="800" height="530"></a>
+          <p class="post__excerpt">Три дні в горах без зв'язку: маршрут, спорядження і чому я взяла лише один об'єктив.</p>
+        </article>
+      </div>
+
+      <nav class="pager" aria-label="Сторінки записів">
+        <a href="#">Старіші записи</a>
+      </nav>
+    </main>
+
+    <aside class="sidebar">
+      <section class="widget" id="about">
+        <h2 class="widget__title">Про мене</h2>
+        <img class="widget__img" src="img/about.jpg" alt="Портрет авторки блогу" width="600" height="400">
+        <p>Мене звати <b>Activello</b>, я блог про фотографію, міста, подорожі та інші гарні речі. Мене зверстала <b>Анна Куц</b>.</p>
+      </section>
+
+      <section class="widget" id="follow">
+        <h2 class="widget__title">Стежте за мною</h2>
+        <ul class="social">
+          <li><a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"/></svg></a></li>
+          <li><a href="#" aria-label="Twitter"><svg class="icon"><use href="#i-twitter"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a></li>
+          <li><a href="#" aria-label="Telegram"><svg class="icon"><use href="#i-telegram"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="#" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a></li>
+        </ul>
+      </section>
+
+      <section class="widget">
+        <h2 class="widget__title">Останні записи</h2>
+        <ul class="recent">
+          <li>
+            <a class="recent__img" href="#"><img src="img/post-portrait.jpg" alt="" width="80" height="80"></a>
+            <div>
+              <a class="recent__title" href="#">Світло, що знаходить обличчя</a>
+              <time class="recent__date" datetime="2026-10-05">– 05 жовт. 2026</time>
+            </div>
+          </li>
+          <li>
+            <a class="recent__img" href="#"><img src="img/post-glass.jpg" alt="" width="80" height="80"></a>
+            <div>
+              <a class="recent__title" href="#">Скло і небо: прогулянка діловим кварталом</a>
+              <time class="recent__date" datetime="2026-09-12">– 12 вер. 2026</time>
+            </div>
+          </li>
+          <li>
+            <a class="recent__img" href="#"><img src="img/post-pug.jpg" alt="" width="80" height="80"></a>
+            <div>
+              <a class="recent__title" href="#">Мопс, ковдра і неділя</a>
+              <time class="recent__date" datetime="2026-08-30">– 30 серп. 2026</time>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="widget">
+        <form class="side-search" role="search" action="#">
+          <input type="search" name="s" placeholder="Пошук…" aria-label="Пошук записів">
+          <button type="submit">Шукати</button>
+        </form>
+      </section>
+
+      <section class="widget">
+        <h2 class="widget__title">Рубрики</h2>
+        <ul class="cats">
+          <li><a href="#">Подорожі</a> <span>11</span></li>
+          <li><a href="#">Архітектура</a> <span>5</span></li>
+          <li><a href="#">Портрети</a> <span>3</span></li>
+          <li><a href="#">Місто</a> <span>3</span></li>
+          <li><a href="#">Настрій</a> <span>2</span></li>
+        </ul>
+      </section>
+
+      <section class="widget">
+        <p>Тут може бути будь-який текст.</p>
+      </section>
+
+      <section class="widget">
+        <h2 class="widget__title">Місце для банера</h2>
+        <a class="ad" href="#">
+          <img src="img/waterfall.jpg" alt="" width="600" height="600">
+          <span class="ad__text">
+            <strong>Карпати влітку</strong>
+            Тури вихідного дня з фотографом
+            <span class="ad__btn">Забронювати</span>
+          </span>
+        </a>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="site-footer container">
+    <ul class="social">
+      <li><a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"/></svg></a></li>
+      <li><a href="#" aria-label="Twitter"><svg class="icon"><use href="#i-twitter"/></svg></a></li>
+      <li><a href="#" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a></li>
+      <li><a href="#" aria-label="Telegram"><svg class="icon"><use href="#i-telegram"/></svg></a></li>
+      <li><a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a></li>
+      <li><a href="#" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a></li>
+    </ul>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

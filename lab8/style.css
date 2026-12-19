@@ -1,0 +1,802 @@
+/* ЛР8 — верстка блогу «Activello» за зразком (варіант 30) */
+
+:root {
+  --accent: #a068c8;
+  --accent-light: #b991d9;
+  --text: #636363;
+  --heading: #333;
+  --muted: #999;
+  --line: #e9e9e9;
+  --bg-soft: #f2f2f2;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Montserrat", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font: 14px/2 var(--serif);
+  color: var(--text);
+  background: #fff;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.icon--sm {
+  width: 12px;
+  height: 12px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Верхнє меню ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  min-height: 70px;
+  padding: 0 15px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.menu {
+  display: flex;
+  gap: 34px;
+}
+
+.menu > li {
+  position: relative;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #222;
+}
+
+.menu > li > a {
+  padding: 29px 0;
+}
+
+.menu a.is-current,
+.menu a:hover {
+  color: var(--accent);
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  z-index: 10;
+  min-width: 180px;
+  padding: 10px 0;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.has-sub:hover .submenu,
+.has-sub:focus-within .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.submenu a {
+  padding: 10px 20px;
+}
+
+.top-search {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.top-search input {
+  width: 180px;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  font: 12px var(--sans);
+  color: var(--heading);
+  background: transparent;
+  outline: none;
+}
+
+.top-search input::placeholder {
+  color: #888;
+}
+
+.top-search button {
+  display: flex;
+  padding: 6px;
+  border: 0;
+  color: #333;
+  background: none;
+  cursor: pointer;
+}
+
+.top-search button:hover {
+  color: var(--accent);
+}
+
+.nav-toggle {
+  display: none;
+}
+
+/* ---------- Логотип ---------- */
+
+.branding {
+  padding: 50px 0 45px;
+  text-align: center;
+}
+
+.logo {
+  font: 300 44px/1.2 var(--sans);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+
+.tagline {
+  margin-top: 6px;
+  font: 400 13px/1.5 var(--sans);
+  letter-spacing: 1px;
+  color: #555;
+}
+
+/* ---------- Слайдер ---------- */
+
+.slider {
+  position: relative;
+}
+
+.slider__track {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s, visibility 0.8s;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide__body {
+  position: relative;
+  text-align: center;
+  color: #fff;
+}
+
+.slide__title {
+  margin: 18px 0 22px;
+  font: italic 400 32px/1.3 var(--serif);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.slide__title a:hover {
+  color: #fff;
+  opacity: 0.85;
+}
+
+.slider__dots {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.slider__dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider__dots button.is-active {
+  background: #fff;
+}
+
+/* ---------- Спільні елементи постів ---------- */
+
+/* рубрика з бузковою рискою під нею */
+.cat {
+  display: inline-block;
+  font: 400 11px/1.5 var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.cat::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 8px auto 0;
+  background: var(--accent);
+}
+
+.cat--light,
+.cat--light:hover {
+  color: #fff;
+}
+
+.cat--light::after {
+  background: #fff;
+}
+
+/* «| Читати далі |» */
+.more {
+  display: inline-block;
+  padding: 0 10px;
+  border-left: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  font: 700 12px/1 var(--sans);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #444;
+}
+
+.more--light,
+.more--light:hover {
+  color: #fff;
+}
+
+/* ---------- Двоколонковий макет ---------- */
+
+/* як у зразку: стрічка і сайдбар трохи відступають від країв банера */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  column-gap: 35px;
+  padding: 45px 35px 30px;
+}
+
+.post__head {
+  text-align: center;
+}
+
+.post__title {
+  margin-top: 12px;
+  font: italic 400 26px/1.3 var(--serif);
+  color: var(--heading);
+}
+
+.post__meta {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #777;
+}
+
+.post__meta a {
+  color: #555;
+}
+
+.post__img {
+  display: block;
+  margin: 22px 0 25px;
+  overflow: hidden;
+}
+
+.post__img img {
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.post__img:hover img {
+  transform: scale(1.03);
+}
+
+.post--large {
+  padding-bottom: 35px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.post--large .post__img img {
+  aspect-ratio: 15 / 7;
+}
+
+.post__more {
+  margin-top: 22px;
+  text-align: center;
+}
+
+/* сітка 2×2 менших постів */
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 50px 40px;
+}
+
+.post--small .post__title {
+  font-size: 22px;
+}
+
+.post--small .post__img img {
+  aspect-ratio: 3 / 2;
+}
+
+.pager {
+  margin-top: 60px;
+}
+
+.pager a {
+  font: 400 11px/1 var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #333;
+}
+
+.pager a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Сайдбар ---------- */
+
+.widget {
+  margin-bottom: 45px;
+  break-inside: avoid;
+}
+
+.widget__title {
+  margin-bottom: 22px;
+  font: 400 12px/1.5 var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #444;
+}
+
+.widget__title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin-top: 8px;
+  background: var(--accent);
+}
+
+.widget__img {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.widget b {
+  color: #333;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+
+.social a {
+  display: flex;
+  color: #555;
+}
+
+.social a:hover {
+  color: var(--accent);
+}
+
+.recent li {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.recent li + li {
+  margin-top: 20px;
+}
+
+.recent__img {
+  flex: 0 0 80px;
+}
+
+.recent__img img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.recent__title {
+  display: block;
+  font: italic 400 14px/1.7 var(--serif);
+  color: var(--heading);
+}
+
+.recent__date {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.side-search {
+  display: flex;
+}
+
+.side-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-right: 0;
+  font: 12px var(--sans);
+  outline: none;
+}
+
+.side-search input:focus {
+  border-color: var(--accent-light);
+}
+
+.side-search button {
+  padding: 0 22px;
+  border: 0;
+  font: 400 11px var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #555;
+  background: var(--bg-soft);
+  cursor: pointer;
+}
+
+.side-search button:hover {
+  color: #fff;
+  background: var(--accent);
+}
+
+.cats li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  color: #333;
+}
+
+.ad {
+  position: relative;
+  display: block;
+  color: #fff;
+}
+
+.ad img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.ad__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  font: 400 13px/1.5 var(--sans);
+  background: linear-gradient(transparent 35%, rgba(60, 20, 90, 0.85));
+}
+
+.ad__text strong {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ad__btn {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 8px 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: var(--accent);
+}
+
+.ad:hover {
+  color: #fff;
+}
+
+.ad:hover .ad__btn {
+  background: #8a4fb6;
+}
+
+/* ---------- Футер ---------- */
+
+.site-footer .social {
+  padding: 55px 15px 28px;
+  background: var(--bg-soft);
+}
+
+/* ---------- Планшет ---------- */
+
+@media (max-width: 991px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  /* сайдбар під стрічкою: віджети у дві колонки, що заповнюються по черзі */
+  .sidebar {
+    columns: 2;
+    column-gap: 40px;
+    margin-top: 60px;
+    padding-top: 50px;
+    border-top: 1px solid var(--line);
+  }
+
+  .slider__track {
+    height: 340px;
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    position: relative;
+    gap: 15px;
+    min-height: 56px;
+  }
+
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  /* три риски бургера: одна смуга + дві тіні */
+  .nav-toggle__bar,
+  .nav-toggle__bar::before,
+  .nav-toggle__bar::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #333;
+    transition: transform 0.25s, background 0.25s;
+  }
+
+  .nav-toggle__bar {
+    position: relative;
+  }
+
+  .nav-toggle__bar::before,
+  .nav-toggle__bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .nav-toggle__bar::before {
+    top: -7px;
+  }
+
+  .nav-toggle__bar::after {
+    top: 7px;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar {
+    background: transparent;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 0;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  .menu.is-open {
+    display: flex;
+  }
+
+  .menu > li > a {
+    padding: 14px 20px;
+  }
+
+  /* у бургері підменю просто розгорнуті з відступом */
+  .submenu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 6px 20px;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .submenu a {
+    padding: 8px 20px;
+    font-weight: 400;
+  }
+
+  .has-sub > a .icon {
+    display: none;
+  }
+
+  .top-search input {
+    width: 140px;
+  }
+
+  .branding {
+    padding: 36px 0 32px;
+  }
+}
+
+/* ---------- Телефон ---------- */
+
+@media (max-width: 600px) {
+  .logo {
+    font-size: 34px;
+  }
+
+  .tagline {
+    font-size: 12px;
+  }
+
+  .slider__track {
+    height: 260px;
+  }
+
+  .slide__title {
+    margin: 12px 0 16px;
+    font-size: 22px;
+  }
+
+  .layout {
+    padding-top: 35px;
+  }
+
+  .post__title {
+    font-size: 22px;
+  }
+
+  .post--large .post__img img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .post-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .pager {
+    margin-top: 45px;
+  }
+
+  .sidebar {
+    columns: 1;
+  }
+
+  .social {
+    gap: 18px;
+  }
+
+  .site-footer .social {
+    padding: 35px 15px 25px;
+  }
+}

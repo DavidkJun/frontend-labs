@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 520" width="300" height="520" role="img" aria-labelledby="title">
+  <title id="title">Гора Говерла на світанку</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd3a1"/>
+      <stop offset="0.6" stop-color="#cde9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="520" fill="url(#sky)"/>
+  <circle cx="220" cy="105" r="32" fill="#fff4b8"/>
+  <!-- far ridge with the peak -->
+  <polygon points="0,290 60,225 105,262 175,140 235,215 270,190 300,215 300,520 0,520" fill="#8ea8c4"/>
+  <polygon points="175,140 158,163 168,168 177,158 188,170 196,162" fill="#ffffff"/>
+  <!-- meadows -->
+  <polygon points="0,355 55,305 120,340 190,285 255,320 300,300 300,520 0,520" fill="#5f8f6e"/>
+  <polygon points="0,420 80,385 170,410 240,380 300,395 300,520 0,520" fill="#3c6b50"/>
+  <!-- trail to the top -->
+  <path d="M150 520 C 120 470, 200 440, 160 405 S 190 330, 178 150" fill="none" stroke="#f3e3c3" stroke-width="4" stroke-dasharray="10 8"/>
+  <!-- fir trees -->
+  <g fill="#1f4532">
+    <polygon points="30,470 50,410 70,470"/>
+    <polygon points="60,490 85,415 110,490"/>
+    <polygon points="215,480 237,420 259,480"/>
+    <polygon points="250,500 272,438 294,500"/>
+    <polygon points="0,500 18,450 36,500"/>
+  </g>
+  <rect y="495" width="300" height="25" fill="#24503a"/>
+</svg>

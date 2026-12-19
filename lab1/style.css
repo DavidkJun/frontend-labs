@@ -1,0 +1,25 @@
+body {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 0 16px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #222;
+}
+
+figure {
+  margin: 16px 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #555;
+}
